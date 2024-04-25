@@ -1,8 +1,41 @@
-This page will host the data structure for the application.
+This page hosts the data structure for the application.
 ```mermaid
-sequenceDiagram
-Alice -> Bob: Authentication Request
-Bob --> Alice: Authentication Response
-Alice -> Bob:Another authentication Response
-Bob --> Alice: Another authentication Response
+classDiagram
+    Trip "1" <-- "*" PassengerRequest
+    PassengerRequest "*" --> "1" TravelerProfile
+    TravelerProfile "1" --> "1" User
+    TravelerProfile "*" --> "*" TravelGroup
+    TravelerProfile "1" --> "*" FriendRequest
+    FriendRequest "*" --> "1" TravelerProfile
+    class Trip{
+        +string origin
+        +DateTime date
+        +string destination
+        +DateTime date
+        +string mode_transport ["CAR","PLANE","TRAIN","BOAT"]
+        +DateTime arrival_time
+        +int seats
+        +TimeSpan leeway
+        +bool canceled
+        +bool final
+        +string visibility ["ALL","FRIEND","FRIEND_OF_FRIEND"]
+    }
+    class Settings{
+        +string 
+    }
+    note for Settings "Single instance"
+    class PassengerRequest{
+      +bool accepted
+    }
+    class User{
+        <<interface>>
+    }
+    class TravelerProfile{
+      -Picture profilePicture
+      -canEat()
+    }
+    class TravelGroup{
+        
+    }
+    note for TravelGroup "Invitation through link"
 ```
