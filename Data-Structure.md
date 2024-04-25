@@ -21,7 +21,7 @@ classDiagram
         +string visibility ["ALL","FRIEND","FRIEND_OF_FRIEND"]
     }
     class Settings{
-        +string 
+        +string supported_destinations
     }
     note for Settings "Single instance"
     class PassengerRequest{
