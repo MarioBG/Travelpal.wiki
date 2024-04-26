@@ -1,4 +1,4 @@
-This page hosts the data structure for the application.
+This page hosts the data structure for the application. You can edit it using https://mermaid-js.github.io/mermaid-live-editor
 ```mermaid
 classDiagram
     Trip "1" <-- "*" PassengerRequest
