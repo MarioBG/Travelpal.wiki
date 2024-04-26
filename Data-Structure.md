@@ -32,7 +32,6 @@ classDiagram
     }
     class TravelerProfile{
       -Picture profilePicture
-      -canEat()
     }
     class TravelGroup{
         
