@@ -2,9 +2,11 @@ This page hosts the data structure for the application. You can edit it using ht
 ```mermaid
 classDiagram
     Trip "1" <-- "*" PassengerRequest
+    Trip "1" --> "*" Message
+    Message "*" --> "1" TravelerProfile
     PassengerRequest "*" --> "1" TravelerProfile
     TravelerProfile "1" --> "1" User
-    TravelerProfile "*" --> "*" TravelGroup
+    TravelerProfile "*" <-- "*" TravelGroup
     TravelerProfile "1" --> "*" FriendRequest
     FriendRequest "*" --> "1" TravelerProfile
     class Trip{
@@ -19,6 +21,10 @@ classDiagram
         +bool canceled
         +bool final
         +string visibility ["ALL","FRIEND","FRIEND_OF_FRIEND"]
+    }
+    class Message{
+        +string text
+        +DateTime date
     }
     class Settings{
         +string supported_destinations
