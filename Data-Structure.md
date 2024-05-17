@@ -33,6 +33,9 @@ classDiagram
     class PassengerRequest{
       +bool accepted
     }
+    class FriendRequest{
+        +bool accepted
+    }
     class User{
         <<interface>>
     }
