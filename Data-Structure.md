@@ -9,6 +9,7 @@ classDiagram
     TravelerProfile "*" <-- "*" TravelGroup
     TravelerProfile "1" --> "*" FriendRequest
     FriendRequest "*" --> "1" TravelerProfile
+    Trip "1" --> "*" Trip : alternative
     class Trip{
         +string origin
         +DateTime date
